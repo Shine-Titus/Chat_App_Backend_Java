@@ -10,6 +10,9 @@ import com.example.chat_app_backend.repository.UserRepository;
 import com.example.chat_app_backend.repository.FileAttachmentRepository;
 
 import com.example.chat_app_backend.schemas.request.ChatMessageRequest;
+
+import jakarta.transaction.Transactional;
+
 import org.springframework.web.bind.annotation.RequestBody;
 
 import org.springframework.security.core.Authentication;
@@ -47,9 +50,11 @@ public class MessageService {
         this.participantRepository = participantRepository;
         this.userRepository = userRepository;
         this.fileAttachmentRepository = fileAttachmentRepository;
+    
+    
     }
 
-    
+    @Transactional 
     public boolean sendMessage(@RequestBody ChatMessageRequest chatMessage, Authentication authentication) {
 
         Long conversationId = chatMessage.getConversationId();

@@ -68,6 +68,7 @@ public class MessageScheduler {
     public void process(ScheduledMessage message) {
 
         try {
+            
             ChatMessageRequest req = new ChatMessageRequest();
             req.setSenderId(message.getSenderId());
             req.setConversationId(message.getConversationId());

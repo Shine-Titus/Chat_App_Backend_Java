@@ -27,6 +27,7 @@ public class FileStorageService {
 
     public FileStorageService(@Value("${app.upload.dir}") String dir,
                               FileAttachmentRepository repo) throws IOException {
+
         this.root = Paths.get(dir).toAbsolutePath().normalize();
         Files.createDirectories(root);
         this.repo = repo;
@@ -36,11 +37,14 @@ public class FileStorageService {
         if (file.isEmpty()) throw new IllegalArgumentException("Empty file");
 
         String original = StringUtils.cleanPath(Objects.requireNonNull(file.getOriginalFilename()));
-        if (original.contains("..")) throw new IllegalArgumentException("Invalid filename");
+
+        // if (original.contains("..")) throw new IllegalArgumentException("Invalid filename");
 
         String storedName = UUID.randomUUID().toString();
+
         Path target = root.resolve(storedName).normalize();
-        if (!target.startsWith(root)) throw new SecurityException("Bad path");
+        
+        // if (!target.startsWith(root)) throw new SecurityException("Bad path");
 
         try (InputStream in = file.getInputStream()) {
             Files.copy(in, target, StandardCopyOption.REPLACE_EXISTING);

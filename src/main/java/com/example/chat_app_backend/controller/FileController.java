@@ -32,6 +32,7 @@ import com.example.chat_app_backend.schemas.request.ChatMessageRequest;
 import org.springframework.core.io.Resource;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
+import org.springframework.http.MediaTypeFactory;
 
 @RestController
 @RequestMapping("/files")
@@ -94,11 +95,15 @@ public class FileController {
         FileAttachment fa = fileAttachmentRepository.findById(id).orElseThrow(() ->
                 new ResponseStatusException(HttpStatus.NOT_FOUND));
 
+        MediaType type = MediaTypeFactory
+        .getMediaType(fa.getOriginalName())                 // "report.pdf" -> application/pdf
+        .orElse(MediaType.APPLICATION_OCTET_STREAM);   // unknown suffix -> generic
+
         if (!participantRepository.existsByConversationIdAndUserId(fa.getConversationId(), user.getId()))
             throw new ResponseStatusException(HttpStatus.FORBIDDEN);
 
         return ResponseEntity.ok()
-                .contentType(MediaType.APPLICATION_OCTET_STREAM)
+                .contentType(type)
                 .header(HttpHeaders.CONTENT_DISPOSITION,
                         ContentDisposition.attachment().filename(fa.getOriginalName()).build().toString())
                 .header("X-Content-Type-Options", "nosniff")

@@ -1,0 +1,112 @@
+[
+  {
+    "stage": "s1",
+    "target_msgs_per_s": 300,
+    "sent": 13474,
+    "received": 26948,
+    "delivered_pct": 100,
+    "p50_ms": 3,
+    "p95_ms": 4,
+    "max_ms": 18,
+    "verdict": "PASS"
+  },
+  {
+    "stage": "s2",
+    "target_msgs_per_s": 400,
+    "sent": 17579,
+    "received": 35158,
+    "delivered_pct": 100,
+    "p50_ms": 3,
+    "p95_ms": 6,
+    "max_ms": 42,
+    "verdict": "PASS"
+  },
+  {
+    "stage": "s3",
+    "target_msgs_per_s": 500,
+    "sent": 21990,
+    "received": 43980,
+    "delivered_pct": 100,
+    "p50_ms": 5,
+    "p95_ms": 8,
+    "max_ms": 90,
+    "verdict": "PASS"
+  },
+  {
+    "stage": "s4",
+    "target_msgs_per_s": 600,
+    "sent": 26391,
+    "received": 52782,
+    "delivered_pct": 100,
+    "p50_ms": 4,
+    "p95_ms": 6,
+    "max_ms": 84,
+    "verdict": "PASS"
+  },
+  {
+    "stage": "s5",
+    "target_msgs_per_s": 700,
+    "sent": 30797,
+    "received": 61594,
+    "delivered_pct": 100,
+    "p50_ms": 4,
+    "p95_ms": 7,
+    "max_ms": 21,
+    "verdict": "PASS"
+  },
+  {
+    "stage": "s6",
+    "target_msgs_per_s": 800,
+    "sent": 35192,
+    "received": 70384,
+    "delivered_pct": 100,
+    "p50_ms": 5,
+    "p95_ms": 11,
+    "max_ms": 69,
+    "verdict": "PASS"
+  },
+  {
+    "stage": "s7",
+    "target_msgs_per_s": 900,
+    "sent": 39598,
+    "received": 79196,
+    "delivered_pct": 100,
+    "p50_ms": 6,
+    "p95_ms": 11,
+    "max_ms": 71,
+    "verdict": "PASS"
+  },
+  {
+    "stage": "s8",
+    "target_msgs_per_s": 1000,
+    "sent": 43997,
+    "received": 87994,
+    "delivered_pct": 100,
+    "p50_ms": 6,
+    "p95_ms": 16,
+    "max_ms": 72,
+    "verdict": "PASS"
+  },
+  {
+    "stage": "s9",
+    "target_msgs_per_s": 1100,
+    "sent": 48398,
+    "received": 96796,
+    "delivered_pct": 100,
+    "p50_ms": 7,
+    "p95_ms": 21,
+    "max_ms": 94,
+    "verdict": "PASS"
+  },
+  {
+    "stage": "s10",
+    "target_msgs_per_s": 1200,
+    "sent": 52796,
+    "received": 105592,
+    "delivered_pct": 100,
+    "p50_ms": 8,
+    "p95_ms": 24,
+    "max_ms": 83,
+    "verdict": "PASS"
+  }
+]

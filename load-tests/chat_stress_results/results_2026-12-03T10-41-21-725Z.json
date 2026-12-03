@@ -1,0 +1,35 @@
+[
+  {
+    "stage": "s1",
+    "target_msgs_per_s": 1400,
+    "sent": 62726,
+    "received": 125452,
+    "delivered_pct": 100,
+    "p50_ms": 10,
+    "p95_ms": 81,
+    "max_ms": 148,
+    "verdict": "PASS"
+  },
+  {
+    "stage": "s2",
+    "target_msgs_per_s": 1500,
+    "sent": 65990,
+    "received": 131980,
+    "delivered_pct": 100,
+    "p50_ms": 82,
+    "p95_ms": 243,
+    "max_ms": 319,
+    "verdict": "PASS"
+  },
+  {
+    "stage": "s3",
+    "target_msgs_per_s": 1600,
+    "sent": 70398,
+    "received": 140796,
+    "delivered_pct": 100,
+    "p50_ms": 1244,
+    "p95_ms": 2719,
+    "max_ms": 2778,
+    "verdict": "FAIL"
+  }
+]

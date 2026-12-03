@@ -351,7 +351,7 @@ public class ConversationController {
         for (Long userId : request.getParticipantUserIds()) {
             Participant p = participantRepository.findByConversationIdAndUserId(conversationId, userId).orElseThrow();
 
-            if (p == null || p.getRemovedAt() != null)
+            if (p.getRemovedAt() != null)
                 continue;
 
             p.setRemovedAt(Instant.now());
