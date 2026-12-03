@@ -1,0 +1,68 @@
+[
+  {
+    "stage": "s1",
+    "target_msgs_per_s": 1200,
+    "sent": 53745,
+    "received": 107490,
+    "delivered_pct": 100,
+    "p50_ms": 3,
+    "p95_ms": 4,
+    "max_ms": 39,
+    "verdict": "PASS"
+  },
+  {
+    "stage": "s2",
+    "target_msgs_per_s": 1400,
+    "sent": 61587,
+    "received": 123174,
+    "delivered_pct": 100,
+    "p50_ms": 3,
+    "p95_ms": 6,
+    "max_ms": 75,
+    "verdict": "PASS"
+  },
+  {
+    "stage": "s3",
+    "target_msgs_per_s": 1600,
+    "sent": 70393,
+    "received": 140786,
+    "delivered_pct": 100,
+    "p50_ms": 4,
+    "p95_ms": 12,
+    "max_ms": 108,
+    "verdict": "PASS"
+  },
+  {
+    "stage": "s4",
+    "target_msgs_per_s": 1800,
+    "sent": 78997,
+    "received": 157994,
+    "delivered_pct": 100,
+    "p50_ms": 9,
+    "p95_ms": 57,
+    "max_ms": 834,
+    "verdict": "PASS"
+  },
+  {
+    "stage": "s5",
+    "target_msgs_per_s": 2000,
+    "sent": 87988,
+    "received": 175976,
+    "delivered_pct": 100,
+    "p50_ms": 5,
+    "p95_ms": 16,
+    "max_ms": 109,
+    "verdict": "PASS"
+  },
+  {
+    "stage": "s6",
+    "target_msgs_per_s": 2400,
+    "sent": 105576,
+    "received": 211152,
+    "delivered_pct": 100,
+    "p50_ms": 885,
+    "p95_ms": 2069.4499999999825,
+    "max_ms": 2273,
+    "verdict": "FAIL"
+  }
+]

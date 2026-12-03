@@ -1,5 +1,6 @@
 package com.example.chat_app_backend.controller;
 
+import com.example.chat_app_backend.config.SessionCheckInterceptor;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -31,6 +32,8 @@ import java.util.Map;
 @RequestMapping("/auth")
 public class LoginController {
 
+    private final SessionCheckInterceptor sessionCheckInterceptor;
+
     private final PasswordEncoder passwordEncoder;
 
     private final UserRepository userRepository;
@@ -47,13 +50,16 @@ public class LoginController {
             FindByIndexNameSessionRepository<? extends Session> sessionRepository,
             UserRepository userRepository,
             PasswordEncoder passwordEncoder,
-            SimpMessagingTemplate messagingTemplate) {
+            SimpMessagingTemplate messagingTemplate,
+            SessionCheckInterceptor sessionCheckInterceptor) {
+        
 
         this.authenticationManager = authenticationManager;
         this.sessionRepository = sessionRepository;
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.messagingTemplate = messagingTemplate;
+        this.sessionCheckInterceptor = sessionCheckInterceptor;
     }
 
     @PostMapping("/login")
@@ -73,7 +79,10 @@ public class LoginController {
             sessionRepository.findByPrincipalName(authentication.getName())
                     .keySet().stream()
                     .filter(id -> !id.equals(currentId))
-                    .forEach(sessionRepository::deleteById);
+                    .forEach(id -> {
+                        sessionRepository.deleteById(id);
+                        sessionCheckInterceptor.evict(id);
+                    });
 
             messagingTemplate.convertAndSendToUser(
                     authentication.getName(), "/queue/kicked", "logged-in-elsewhere");

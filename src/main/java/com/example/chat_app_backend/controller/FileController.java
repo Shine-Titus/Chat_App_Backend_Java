@@ -95,9 +95,11 @@ public class FileController {
         FileAttachment fa = fileAttachmentRepository.findById(id).orElseThrow(() ->
                 new ResponseStatusException(HttpStatus.NOT_FOUND));
 
+
+        // get the media type based on the original filename
         MediaType type = MediaTypeFactory
-        .getMediaType(fa.getOriginalName())                 // "report.pdf" -> application/pdf
-        .orElse(MediaType.APPLICATION_OCTET_STREAM);   // unknown suffix -> generic
+        .getMediaType(fa.getOriginalName())                 
+        .orElse(MediaType.APPLICATION_OCTET_STREAM);
 
         if (!participantRepository.existsByConversationIdAndUserId(fa.getConversationId(), user.getId()))
             throw new ResponseStatusException(HttpStatus.FORBIDDEN);

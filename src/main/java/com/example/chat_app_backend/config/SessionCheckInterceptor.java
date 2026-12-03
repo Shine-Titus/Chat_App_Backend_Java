@@ -13,10 +13,24 @@ import org.springframework.session.Session;
 import org.springframework.stereotype.Component;
 import org.springframework.web.socket.server.support.HttpSessionHandshakeInterceptor;
 
+import com.github.benmanes.caffeine.cache.Caffeine;
+
+import com.github.benmanes.caffeine.cache.Cache;
+import java.time.Duration;
+
 @Component
 public class SessionCheckInterceptor implements ChannelInterceptor {
 
     private final FindByIndexNameSessionRepository<? extends Session> sessionRepository;
+
+    private final Cache<String, Boolean> validSessions = Caffeine.newBuilder()
+        .expireAfterWrite(Duration.ofSeconds(10))
+        .maximumSize(10_000)
+        .build();
+
+    public void evict(String sessionId) {
+        validSessions.invalidate(sessionId);
+    }
 
     public SessionCheckInterceptor(FindByIndexNameSessionRepository<? extends Session> sessionRepository) {
         this.sessionRepository = sessionRepository;
@@ -31,7 +45,8 @@ public class SessionCheckInterceptor implements ChannelInterceptor {
             String sessionId = attrs == null ? null
                     : (String) attrs.get(HttpSessionHandshakeInterceptor.HTTP_SESSION_ID_ATTR_NAME);
 
-            if (sessionId == null || sessionRepository.findById(sessionId) == null) {
+            if (sessionId == null
+                    || !validSessions.get(sessionId, id -> sessionRepository.findById(id) != null)) {
                 throw new MessageDeliveryException("Session ended");
             }
         }

@@ -3,6 +3,11 @@ package com.example.chat_app_backend.service;
 import org.springframework.stereotype.Service;
 
 import org.springframework.messaging.simp.SimpMessagingTemplate;
+import com.github.benmanes.caffeine.cache.Caffeine;
+
+import com.github.benmanes.caffeine.cache.Cache;
+import java.time.Duration;
+
 
 import com.example.chat_app_backend.repository.MessageRepository;
 import com.example.chat_app_backend.repository.ParticipantRepository;
@@ -10,6 +15,7 @@ import com.example.chat_app_backend.repository.UserRepository;
 import com.example.chat_app_backend.repository.FileAttachmentRepository;
 
 import com.example.chat_app_backend.schemas.request.ChatMessageRequest;
+import com.github.benmanes.caffeine.cache.Caffeine;
 
 import jakarta.transaction.Transactional;
 
@@ -52,6 +58,16 @@ public class MessageService {
         this.fileAttachmentRepository = fileAttachmentRepository;
     
     
+    }
+
+    private final Cache<String, Long> userIdCache = Caffeine.newBuilder()
+        .expireAfterWrite(Duration.ofMinutes(5)).maximumSize(10_000).build();
+
+    private final Cache<Long, List<MemberView>> membersCache = Caffeine.newBuilder()
+            .expireAfterWrite(Duration.ofSeconds(30)).maximumSize(10_000).build();
+
+    public void evictMembers(Long conversationId) {
+        membersCache.invalidate(conversationId);
     }
 
     @Transactional 
